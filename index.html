@@ -4,43 +4,81 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-  <title>Document</title>
+  <meta name="description" content="A modern, responsive weather application with real-time data and 5-day forecast. Get weather updates for any city worldwide.">
+  <meta name="keywords" content="weather, forecast, temperature, humidity, wind speed, weather app">
+  <meta name="author" content="Your Name">
+
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Professional Weather App">
+  <meta property="og:description" content="Get real-time weather updates and 5-day forecasts for any city worldwide">
+
+  <title>Weather App - Real-time Weather & Forecast</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☀️</text></svg>">
+
   <link rel="stylesheet" href="weather.css">
 </head>
 <body>
- 
-  
-  <div id='containers'>
-  <h1 id='weatherapp'> Weather </h1>
-  <form>
-     <label for='ins'> City</label>  <input name='ins'>
-    <br>
-    <label for='ins2'> State</label> <input name='ins2'>
-    <br>
-     <label for='ins3'> Country</label> <input name='ins3' value='United States'>
-    <br>
-    <button>submit</button>
-  </form>
-  
-    <div>
-      <div id='curse' hidden>
-      <h1 id='cityname'></h1>
-        <h1 id='temperature'></h1>
-        <h1 id='rating'></h1>
-      </div>
-      <div id='specs' hidden>
-      <h2 id='high'></h2>
-          <h2 id='low'></h2>
-      <h2 id='condition'></h2>
-        </div>      
-   
-     </div>
-    
-  </div>
-  
+
+  <main id="containers" role="main">
+    <header>
+      <h1 id="weatherapp">Weather</h1>
+    </header>
+
+    <form aria-label="Weather search form">
+      <label for="ins">City</label>
+      <input
+        id="ins"
+        name="ins"
+        type="text"
+        placeholder="Enter city name"
+        aria-label="City name"
+        autocomplete="off"
+      >
+
+      <label for="ins2">State</label>
+      <input
+        id="ins2"
+        name="ins2"
+        type="text"
+        placeholder="State (optional)"
+        aria-label="State name (optional)"
+        autocomplete="off"
+      >
+
+      <label for="ins3">Country</label>
+      <input
+        id="ins3"
+        name="ins3"
+        type="text"
+        placeholder="Country (default: US)"
+        value="United States"
+        aria-label="Country name"
+        autocomplete="off"
+      >
+
+      <button type="submit" aria-label="Search weather">
+        Search Weather
+      </button>
+    </form>
+
+    <section id="curse" hidden aria-label="Current weather information">
+      <h2 id="cityname" aria-live="polite"></h2>
+      <p id="temperature" aria-live="polite"></p>
+      <p id="rating" aria-live="polite"></p>
+    </section>
+
+    <section id="specs" hidden aria-label="Weather details">
+      <h2 id="high" aria-live="polite"></h2>
+      <h2 id="low" aria-live="polite"></h2>
+      <h2 id="condition" aria-live="polite"></h2>
+    </section>
+
+  </main>
+
   <script src="weather.js"></script>
- 
-  
+
 </body>
 </html>
